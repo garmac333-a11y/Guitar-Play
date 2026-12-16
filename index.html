@@ -44,6 +44,7 @@ a.lk{color:var(--ac)}.big{font-size:56px;font-weight:700;color:var(--ac);line-he
 <div class="note" id="lmsg">Busca la canción en la web y YouTube, contrasta los acordes entre fuentes y los convierte en lección. Tarda unos segundos.</div>
 <div class="chips" id="saved"></div>
 </div>
+<div class="card"><div class="note" style="margin:0 0 8px">📚 Biblioteca de canciones (elige una)</div><div class="chips" id="lib"><span class="note">Cargando…</span></div></div>
 
 <div class="card"><div class="note" style="margin:0 0 8px">Pegar una lección creada en Claude (para canciones nuevas)</div><textarea id="pj" rows="3" style="width:100%;box-sizing:border-box" placeholder="Pega aquí la lección copiada desde Claude"></textarea><div class="row" style="margin-top:6px"><button class="btn" id="pgo" type="button">Cargar lección</button></div></div>
 <div id="lesson" class="hide">
@@ -335,7 +336,9 @@ secciones:[
 {nombre:"Estribillo",repeticiones:1,compases:[["G"],["A"],["Bm"],["A"],["G"],["A"],["D"],["G"],["A"],["Bm"],["D"],["A"],["G"]]},
 {nombre:"Interludio",repeticiones:1,compases:[["D","Dsus4"],["D"]]}]};
 $('pgo').onclick=()=>{try{const d=JSON.parse($('pj').value.trim());renderLesson(d);if(L&&L.secciones.length){save(d);msg('Lección cargada: '+L.titulo);window.scrollTo({top:0,behavior:'smooth'});}}catch(e){msg('Eso no es una lección válida. Cópiala otra vez desde Claude.');}};
-window.addEventListener('load',()=>{try{renderLesson(PRE);}catch(e){console.error(e);}});})();
+window.addEventListener('load',()=>{try{renderLesson(PRE);}catch(e){console.error(e);}
+fetch('lecciones.json?v='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json();}).then(arr=>{const l=$('lib');l.textContent='';(Array.isArray(arr)?arr:[]).forEach(d=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=String(d.titulo||'?').slice(0,40)+(d.artista?' — '+String(d.artista).slice(0,25):'');b.onclick=()=>{renderLesson(d);window.scrollTo({top:0,behavior:'smooth'});};l.appendChild(b);});if(!l.children.length)l.innerHTML='<span class="note">Aún no hay canciones en la biblioteca.</span>';}).catch(()=>{$('lib').innerHTML='<span class="note">No se pudo cargar la biblioteca.</span>';});
+});})();
 </script>
 </body>
 </html>
