@@ -1,0 +1,94 @@
+[
+ {
+  "titulo": "Como si fueras a morir mañana",
+  "artista": "Leiva",
+  "tonalidad": "",
+  "bpm": null,
+  "compas": "4/4",
+  "capo": 1,
+  "youtube": "https://www.youtube.com/watch?v=DMSTr9JOhBE",
+  "confianza": "parcial",
+  "noVerificado": [
+   "Solo hay acordes del estribillo, un inicio (D, A) y el interludio (D Dsus4 D); faltan estrofas, puente y final",
+   "Cuántos compases dura cada acorde y el BPM no están verificados"
+  ],
+  "fuentes": [
+   {
+    "url": "https://es.ultimate-guitar.com/tab/2741307",
+    "title": "Ultimate Guitar (Leiva)"
+   }
+  ],
+  "secciones": [
+   {
+    "nombre": "Estrofa (inicio)",
+    "repeticiones": 1,
+    "compases": [
+     [
+      "D"
+     ],
+     [
+      "A"
+     ]
+    ]
+   },
+   {
+    "nombre": "Estribillo",
+    "repeticiones": 1,
+    "compases": [
+     [
+      "G"
+     ],
+     [
+      "A"
+     ],
+     [
+      "Bm"
+     ],
+     [
+      "A"
+     ],
+     [
+      "G"
+     ],
+     [
+      "A"
+     ],
+     [
+      "D"
+     ],
+     [
+      "G"
+     ],
+     [
+      "A"
+     ],
+     [
+      "Bm"
+     ],
+     [
+      "D"
+     ],
+     [
+      "A"
+     ],
+     [
+      "G"
+     ]
+    ]
+   },
+   {
+    "nombre": "Interludio",
+    "repeticiones": 1,
+    "compases": [
+     [
+      "D",
+      "Dsus4"
+     ],
+     [
+      "D"
+     ]
+    ]
+   }
+  ]
+ }
+]
